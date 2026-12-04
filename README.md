@@ -1,16 +1,63 @@
-# React + Vite
+# نئون استرایک | بازی فضایی
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+یک بازی دوبعدیِ فضایی که با React و Canvas ساخته شده است. بازیکن سفینه را میان دشمن‌ها حرکت می‌دهد، خود بازی به‌صورت خودکار شلیک می‌کند و بازیکن با نابود کردن دشمن‌ها امتیاز می‌گیرد. رابط بازی و راهنمای آن فارسی و راست‌چین است.
 
-Currently, two official plugins are available:
+## امکانات
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **کنترل سفینه:** حرکت با موس یا لمس؛ روی رایانه، کلیدهای جهت‌دار یا W، A، S و D نیز قابل استفاده‌اند. شلیک خودکار انجام می‌شود.
+- **مرحله‌ها:** با هر ۴۰۰ امتیاز، شماره‌ی مرحله افزایش پیدا می‌کند و پیام کوتاه ورود به مرحله‌ی جدید نمایش داده می‌شود.
+- **جان و امتیاز:** بازی با ۳ جان شروع می‌شود. برخورد با دشمن یا گلوله‌ی باس یک جان کم می‌کند. بالاترین امتیاز در حافظه‌ی مرورگر ذخیره می‌شود.
+- **مکث و ادامه:** دکمه‌ی مکث یا کلید Escape بازی را متوقف می‌کند؛ با همان دکمه یا Escape می‌توان ادامه داد.
+- **جلوه‌های بصری:** پس‌زمینه‌ی ستاره‌ای، سفینه و دشمن‌های چندضلعی، ذرات انفجار، لرزش هنگام برخورد و افکت‌های رنگی با Canvas رسم می‌شوند.
+- **راهنمای شروع:** پیش از آغاز بازی، شکل دشمن‌ها، میزان جان، امتیاز نابودی و توضیح توان‌افزاها نمایش داده می‌شود.
 
-## React Compiler
+## دشمن‌ها
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| دشمن | ویژگی | امتیاز نابودی |
+| --- | --- | ---: |
+| مثلث معمولی | یک ضربه | ۱۰ |
+| مثلث سریع | سرعت زیاد؛ یک ضربه | ۲۰ |
+| مربع | دو ضربه | ۲۵ |
+| دشمن زیگزاگی | حرکت سریع و تغییر مسیر؛ دو ضربه | ۴۵ |
+| دشمن دونیم‌شونده | پس از نابودی به دو دشمن کوچک‌تر تبدیل می‌شود | ۵۰ |
+| شش‌ضلعی | چهار ضربه | ۶۰ |
+| پنج‌ضلعی زره‌دار | شش ضربه | ۷۵ |
+| تیرانداز | سه ضربه؛ گلوله را به سمت سفینه شلیک می‌کند | ۸۵ |
+| باس هشت‌ضلعی | ۲۴ ضربه؛ حرکت افقی و شلیک چندتایی | ۳۰۰ |
 
-## Expanding the ESLint configuration
+هر دشمن کوچکِ حاصل از دشمن دونیم‌شونده ۱۰ امتیاز دارد. دشمن‌های معمولی گاهی توان‌افزا می‌اندازند؛ باس همیشه یک توان‌افزای تصادفی می‌اندازد.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## توان‌افزاها
+
+- **چندتایی:** شلیک از چند مسیر برای ۱۰ ثانیه؛ با گرفتن چندتایی دیگر، تعداد مسیرها تا سه افزایش می‌یابد.
+- **سپر:** جلوگیری از آسیب برای ۸ ثانیه.
+- **ترمیم:** افزودن یک جان؛ جان بازیکن حداکثر تا ۵ افزایش می‌یابد.
+- **شلیک سریع:** افزایش سرعت شلیک برای ۸ ثانیه.
+
+## ساختار پروژه
+
+- `src/App.jsx` وضعیت کلی بازی را نگه می‌دارد و رابط‌ها را به هم وصل می‌کند.
+- `src/game/useGameEngine.js` حلقه‌ی بازی، کنترل‌ها، برخوردها، دشمن‌ها و رسم Canvas را مدیریت می‌کند.
+- `src/game/config.js` ویژگی دشمن‌ها، توان‌افزاها و متن‌های مشترک را نگه می‌دارد.
+- `src/components/EnemyGuide.jsx` راهنمای تصویری دشمن‌ها و توان‌افزاها را می‌سازد.
+- `src/components/GameHud.jsx` امتیاز، مرحله، جان و دکمه‌ی مکث را نمایش می‌دهد.
+- `src/components/GameOverlay.jsx` صفحه‌ی شروع، مکث و پایان بازی را نمایش می‌دهد.
+- `src/App.css` و `src/index.css` ظاهر بازی و چیدمان واکنش‌گرا را تعریف می‌کنند.
+
+## اجرا
+
+نیازمند Node.js و npm است. در پوشه‌ی پروژه اجرا کنید:
+
+```bash
+npm install
+npm run dev
+```
+
+برای ساخت نسخه‌ی آماده‌ی انتشار و بررسی قواعد کد:
+
+```bash
+npm run build
+npm run lint
+```
+
+رکورد بازی فقط در حافظه‌ی محلی همان مرورگر ذخیره می‌شود و سرور یا حساب کاربری لازم ندارد.
