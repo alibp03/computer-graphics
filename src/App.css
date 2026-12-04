@@ -1,0 +1,192 @@
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #05030f;
+  color: #f0eaff;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  user-select: none;
+  touch-action: none;
+}
+
+.game canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hud {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 0;
+  font-size: 18px;
+  font-weight: 800;
+  pointer-events: none;
+  text-shadow: 0 0 10px #22d3ee;
+}
+.hud span { color: #22d3ee; }
+.hud .hearts { color: #fb7185; letter-spacing: 3px; }
+.stage-notice {
+  position: absolute;
+  z-index: 1;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 24px;
+  border: 1px solid #22d3ee88;
+  border-radius: 14px;
+  background: #100a26cc;
+  color: #f0abfc;
+  font-size: clamp(24px, 6vw, 38px);
+  font-weight: 800;
+  text-shadow: 0 0 16px #22d3ee;
+  box-shadow: 0 0 24px #22d3ee44;
+  pointer-events: none;
+  animation: stage-arrival 1.8s ease both;
+}
+@keyframes stage-arrival {
+  0% { opacity: 0; scale: .8; }
+  18%, 72% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1.04; }
+}
+.pause-button {
+  pointer-events: auto;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid #22d3ee88;
+  border-radius: 9px;
+  color: #f0eaff;
+  background: #100a26cc;
+  font: 700 14px 'Vazirmatn', Tahoma, sans-serif;
+  cursor: pointer;
+}
+.overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #05030fcc;
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+.intro h1 {
+  margin: 0;
+  font-size: clamp(36px, 10vw, 64px);
+  font-weight: 800;
+  background: linear-gradient(90deg, #22d3ee, #f0abfc);
+  color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 16px #22d3ee88);
+}
+.intro p { margin: 8px 0; color: #b6a9d8; line-height: 1.9; }
+.intro button {
+  margin-top: 14px;
+  padding: 12px 38px;
+  border: 0;
+  border-radius: 14px;
+  color: #05030f;
+  background: linear-gradient(90deg, #22d3ee, #f0abfc);
+  font: 800 18px 'Vazirmatn', Tahoma, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 0 30px #22d3ee66;
+}
+.intro button:active { transform: scale(.96); }
+.intro button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.final-score { color: #22d3ee; font-size: 44px; font-weight: 800; text-shadow: 0 0 18px #22d3ee; }
+.enemy-guide {
+  width: min(1120px, 100%);
+  height: calc(100svh - 44px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2.2vw, 22px);
+  border: 1px solid #22d3ee55;
+  border-radius: 20px;
+  background: #09051bf2;
+  box-shadow: 0 0 42px #22d3ee22;
+  scrollbar-color: #22d3ee66 transparent;
+}
+.enemy-guide > h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.5vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
+  background: linear-gradient(90deg, #22d3ee, #f0abfc);
+  color: transparent;
+  background-clip: text;
+}
+.guide-intro, .drop-note { margin: 5px 0 10px; color: #b6a9d8; line-height: 1.6; }
+.enemy-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 9px; text-align: right; }
+.enemy-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #9884c433;
+  border-radius: 14px;
+  background: #15102a;
+}
+.enemy-icon { flex: 0 0 clamp(44px, 6vw, 60px); width: clamp(44px, 6vw, 60px); height: clamp(44px, 6vw, 60px); filter: drop-shadow(0 0 6px currentColor); }
+.enemy-copy { min-width: 0; }
+.enemy-copy h2, .powerup-list h2 { margin: 0 0 4px; color: #f0eaff; font-size: clamp(14px, 1.5vw, 18px); font-weight: 800; }
+.enemy-copy p { margin: 0 0 4px; color: #b6a9d8; font-size: clamp(11px, 1.1vw, 14px); line-height: 1.5; }
+.enemy-copy strong { color: #67e8f9; font-size: clamp(12px, 1.2vw, 15px); }
+.drop-note { margin: 10px 0 8px; font-size: clamp(12px, 1.2vw, 14px); }
+.powerup-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px; border-radius: 12px; background: #131027; text-align: right; }
+.powerup-list h2 { grid-column: 1 / -1; color: #4ade80; }
+.powerup-list span { color: #c8bddf; font-size: 12px; }
+.powerup-list b { color: #f0abfc; }
+.powerup-entry { display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; gap: 3px 8px; min-width: 0; padding: 8px; border: 1px solid #9884c433; border-radius: 10px; direction: rtl; }
+.powerup-entry b, .powerup-entry small { grid-column: 2; }
+.powerup-entry small { color: #c8bddf; font-size: clamp(10px, 1vw, 12px); line-height: 1.4; }
+.powerup-icon {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid;
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+}
+.powerup-icon svg { width: 12px; height: 12px; overflow: visible; }
+.powerup-icon svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.enemy-guide > button {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 12px;
+  color: #05030f;
+  background: linear-gradient(90deg, #22d3ee, #f0abfc);
+  font: 800 17px 'Vazirmatn', Tahoma, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 0 26px #22d3ee55;
+}
+.enemy-guide > button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (max-width: 520px) {
+  .hud { padding-inline: 12px; font-size: 15px; }
+}
+@media (max-width: 680px) {
+  .enemy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .powerup-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .enemy-guide { padding: 9px; }
+  .enemy-grid { gap: 5px; }
+  .enemy-card { gap: 5px; padding: 6px; }
+  .enemy-icon { flex-basis: 34px; width: 34px; height: 34px; }
+  .enemy-copy h2 { font-size: 12px; }
+  .enemy-copy p { font-size: 10px; line-height: 1.35; }
+  .powerup-entry { grid-template-columns: 23px minmax(0, 1fr); gap: 2px 5px; padding: 6px; }
+  .powerup-icon { width: 21px; height: 21px; }
+}
