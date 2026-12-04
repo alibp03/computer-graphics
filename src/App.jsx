@@ -39,7 +39,7 @@ function App() {
   const { canvasRef, start } = useGameEngine({ playing, paused, onReset, onGameOver, onHealth: setHealth, onLevel: setLevel, onScore: setScore, onStageEntered, onTogglePause })
 
   return (
-    <main className="game" dir="rtl" lang="fa">
+    <main className={`game ${playing ? '' : 'menu-open'}`} dir="rtl" lang="fa">
       <canvas ref={canvasRef} aria-hidden="true" />
       <GameHud playing={playing} paused={paused} setPaused={setPaused} score={score} level={level} health={health} stageNotice={stageNotice} TEXT={TEXT} toPersian={toPersian} />
       <GameOverlay playing={playing} paused={paused} setPaused={setPaused} gameOver={gameOver} finalScore={finalScore} best={best} start={start} TEXT={TEXT} toPersian={toPersian} />

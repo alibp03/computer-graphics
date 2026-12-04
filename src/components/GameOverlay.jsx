@@ -11,7 +11,7 @@ export default function GameOverlay({ playing, paused, setPaused, gameOver, fina
   return (
     <>
       {playing && paused && <section className="overlay pause-overlay"><div className="intro"><h1>{TEXT.pause}</h1><p>{TEXT.pausedHint}</p><button type="button" onClick={() => setPaused(false)}>{TEXT.continue}</button></div></section>}
-      {!playing && !gameOver && <section className="overlay"><EnemyGuide start={start} /></section>}
+      {!playing && !gameOver && <section className="overlay guide-overlay"><EnemyGuide start={start} /></section>}
       {!playing && gameOver && <section className="overlay"><div className="intro game-over-screen">
         <h1>{gameOverText.title}</h1>
         <p>{gameOverText.destroyed}</p>

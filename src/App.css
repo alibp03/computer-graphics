@@ -8,6 +8,7 @@
   user-select: none;
   touch-action: none;
 }
+.game.menu-open { touch-action: pan-y; }
 
 .game canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hud {
@@ -181,12 +182,28 @@
   .powerup-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 420px) {
-  .enemy-guide { padding: 9px; }
-  .enemy-grid { gap: 5px; }
-  .enemy-card { gap: 5px; padding: 6px; }
+  .enemy-grid { grid-template-columns: 1fr; gap: 7px; }
+  .enemy-card { gap: 8px; padding: 8px; }
   .enemy-icon { flex-basis: 34px; width: 34px; height: 34px; }
   .enemy-copy h2 { font-size: 12px; }
   .enemy-copy p { font-size: 10px; line-height: 1.35; }
   .powerup-entry { grid-template-columns: 23px minmax(0, 1fr); gap: 2px 5px; padding: 6px; }
   .powerup-icon { width: 21px; height: 21px; }
+}
+@media (max-width: 680px), (max-height: 620px) {
+  .guide-overlay {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 8px;
+    overscroll-behavior: contain;
+  }
+  .enemy-guide {
+    width: 100%;
+    height: auto;
+    min-height: calc(100svh - 16px);
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .enemy-grid { flex: 0 0 auto; grid-auto-rows: auto; }
 }
